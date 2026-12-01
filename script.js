@@ -23,3 +23,13 @@ function getComputerChoice() {
 
 // Temporary check: call the function and print the move it returns.
 //console.log(getComputerChoice());
+
+
+function getHumanChoice() {
+    // prompt() opens a browser popup. It gives us back the text the player enters.
+    // return hands that text back to the code that called this function.
+    return prompt("Choose rock, paper, or scissors:");
+}
+
+// Temporary check: ask for a move and print the exact reply.
+//console.log(getHumanChoice());
