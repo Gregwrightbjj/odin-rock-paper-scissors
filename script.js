@@ -1,1 +1,25 @@
-console.log("Hello World");
+function getComputerChoice() {
+    // Math is built into JavaScript. random() is one of its methods.
+    // It picks a number from 0 up to, but never including, 1.
+    // Save that number in roll so both checks use the same random pick.
+    const roll = Math.random();
+
+    // 1 / 3 is about 0.333. A roll like 0.12 lands in the first third.
+    // return sends back "rock" and ends the function immediately.
+    if (roll < 1 / 3) {
+        return "rock";
+    }
+
+    // Reaching this line means the roll was at least 1 / 3.
+    // 2 / 3 is about 0.667. A roll like 0.48 lands in the middle third.
+    if (roll < 2 / 3) {
+        return "paper";
+    }
+
+    // Reaching this line means the roll was at least 2 / 3.
+    // A roll like 0.87 lands in the final third.
+    return "scissors";
+}
+
+// Temporary check: call the function and print the move it returns.
+//console.log(getComputerChoice());
