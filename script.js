@@ -1,3 +1,7 @@
+// Start both players at zero. let allows the scores to change.
+let humanScore = 0;
+let computerScore = 0;
+
 function getComputerChoice() {
     // Math is built into JavaScript. random() is one of its methods.
     // It picks a number from 0 up to, but never including, 1.
@@ -33,3 +37,37 @@ function getHumanChoice() {
 
 // Temporary check: ask for a move and print the exact reply.
 //console.log(getHumanChoice());
+
+
+function playRound(humanChoice, computerChoice) {
+    // Change the player's text to lowercase so ROCK and rock match.
+    const human = humanChoice.toLowerCase();
+
+    // If both moves match, return early to end the round without scoring.
+    if (human === computerChoice) {
+        console.log(`Tie! You both chose ${human}.`);
+        return;
+    }
+
+    // && means both checks in a pair must be true.
+    // || means any one of these three pairs counts as a player win.
+    const humanWins =
+        (human === "rock" && computerChoice === "scissors") ||
+        (human === "paper" && computerChoice === "rock") ||
+        (human === "scissors" && computerChoice === "paper");
+
+    if (humanWins) {
+        // ++ adds one point to the current score.
+        humanScore++;
+        console.log(`You win! ${human} beats ${computerChoice}.`);
+    } else {
+        // The tie already ended above. If the player didn't win, the computer did.
+        computerScore++;
+        console.log(`You lose! ${computerChoice} beats ${human}.`);
+    }
+}
+
+// Ask for a move, pick a computer move, and pass both into playRound.
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+playRound(humanSelection, computerSelection);
