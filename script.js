@@ -20,11 +20,7 @@ function getComputerChoice() {
     return "scissors";
 }
 
-function getHumanChoice() {
-    // prompt() opens a browser popup and gives back the text the player enters.
-    // return passes that reply back to the part of the game that asked for it.
-    return prompt("Choose rock, paper, or scissors:");
-}
+
 
 function playGame() {
     // These scores are created inside playGame.
@@ -67,33 +63,16 @@ function playGame() {
         }
     }
 
-    // Give the number a name so the loop tells readers what the limit means.
-    const roundsPerGame = 5;
+    // Find the three buttons that are inside #choices.
+    const buttons = document.querySelectorAll("#choices button");
 
-    // Start at round 1. The <= includes the final round.
-    // After each round, round++ adds 1 before the loop checks the limit again.
-    for (let round = 1; round <= roundsPerGame; round++) {
-        console.log(`Round ${round}`);
-
-        // Call both functions inside the loop to get fresh moves each time.
-        // A value saved outside the loop would be reused every round.
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice();
-
-        // Give the two moves to playRound so it can score this round.
-        playRound(humanSelection, computerSelection);
-    }
-
-    // This code runs once, after the loop has finished all five rounds.
-    console.log(`Final score — You: ${humanScore}, Computer: ${computerScore}`);
-
-    if (humanScore > computerScore) {
-        console.log("You win the game!");
-    } else if (computerScore > humanScore) {
-        console.log("The computer wins the game!");
-    } else {
-        // If neither score is greater, the two scores are equal.
-        console.log("The game is a tie!");
+    for (const button of buttons) {
+        // Wait for a click, then play one round with that button's move.
+        button.addEventListener("click", () => {
+            const humanChoice = button.dataset.choice;
+            const computerChoice = getComputerChoice();
+            playRound(humanChoice, computerChoice);
+        });
     }
 }
 
