@@ -11,19 +11,21 @@
     <h1>Rock Paper Scissors</h1>
     <p>Choose a move. First to five points wins.</p>
 
-    <!-- Each data-choice value tells JavaScript which move the button represents. -->
+    <!-- data-choice tells JavaScript which move each button represents. -->
     <div id="choices">
         <button type="button" data-choice="rock">Rock</button>
         <button type="button" data-choice="paper">Paper</button>
         <button type="button" data-choice="scissors">Scissors</button>
     </div>
 
-    <!-- JavaScript replaces the text inside this paragraph after each round. -->
+    <!-- JavaScript updates these paragraphs as the game progresses. -->
     <div id="results" aria-live="polite">
         <p id="round-result">Choose a move to start.</p>
+        <p id="score">You: 0 | Computer: 0</p>
+        <p id="game-result"></p>
     </div>
 
-    <!-- Run the script after the browser has created the buttons and results. -->
+    <!-- Run the script after the browser has created everything above. -->
     <script src="script.js"></script>
 </body>
 

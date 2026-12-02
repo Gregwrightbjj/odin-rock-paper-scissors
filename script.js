@@ -1,70 +1,86 @@
 function getComputerChoice() {
     // Math.random() picks a number from 0 up to, but never including, 1.
-    // Save one roll and split the range into three equal parts.
+    // Split that range into three equal parts, one for each move.
     const roll = Math.random();
 
     if (roll < 1 / 3) {
         return "rock";
     }
 
+    // If we got here, the roll was at least 1 / 3.
     if (roll < 2 / 3) {
         return "paper";
     }
 
+    // The final third of the range is scissors.
     return "scissors";
 }
 
 function playGame() {
-    // Start both scores at zero. let lets us add points as the game goes on.
+    const pointsToWin = 5;
     let humanScore = 0;
     let computerScore = 0;
 
-    // The # means we're looking for an element with id="round-result".
+    // Find the buttons and the three paragraphs the game updates.
+    // A selector starting with # looks for an element with that ID.
+    const buttons = document.querySelectorAll("#choices button");
     const roundResult = document.querySelector("#round-result");
+    const scoreDisplay = document.querySelector("#score");
+    const gameResult = document.querySelector("#game-result");
 
     function playRound(humanChoice, computerChoice) {
-        // Use lowercase so the comparison always uses the same spelling.
-        const human = humanChoice.toLowerCase();
-
-        if (human === computerChoice) {
-            // textContent changes the text inside the paragraph on the page.
-            roundResult.textContent = `Tie! You both chose ${human}.`;
-            return; // End the round before adding points.
+        // textContent changes the text the player sees on the page.
+        // A tie ends this round before either score changes.
+        if (humanChoice === computerChoice) {
+            roundResult.textContent = `Tie! You both chose ${humanChoice}.`;
+            return;
         }
 
-        // && means both parts of a matchup must be true.
+        // && checks both moves in a matchup.
         // || means any one of these three matchups counts as a human win.
         const humanWins =
-            (human === "rock" && computerChoice === "scissors") ||
-            (human === "paper" && computerChoice === "rock") ||
-            (human === "scissors" && computerChoice === "paper");
+            (humanChoice === "rock" && computerChoice === "scissors") ||
+            (humanChoice === "paper" && computerChoice === "rock") ||
+            (humanChoice === "scissors" && computerChoice === "paper");
 
         if (humanWins) {
-            // ++ adds one point to the human's score.
+            // ++ adds one point to the current score.
             humanScore++;
-            roundResult.textContent = `You win! ${human} beats ${computerChoice}.`;
+            roundResult.textContent = `You win! ${humanChoice} beats ${computerChoice}.`;
         } else {
-            // The tie already ended above, so the computer wins this round.
             computerScore++;
-            roundResult.textContent = `You lose! ${computerChoice} beats ${human}.`;
+            roundResult.textContent = `You lose! ${computerChoice} beats ${humanChoice}.`;
+        }
+
+        // Show the new totals after awarding the point.
+        scoreDisplay.textContent = `You: ${humanScore} | Computer: ${computerScore}`;
+
+        // As soon as either player reaches five, show who won the game.
+        if (humanScore === pointsToWin || computerScore === pointsToWin) {
+            if (humanScore === pointsToWin) {
+                gameResult.textContent = "You win the game!";
+            } else {
+                gameResult.textContent = "The computer wins the game!";
+            }
+
+            // Disable the move buttons so the final score stays put.
+            for (const button of buttons) {
+                button.disabled = true;
+            }
         }
     }
 
-    // Find every button inside the div with id="choices".
-    const buttons = document.querySelectorAll("#choices button");
-
+    // Set up a listener for each button. The round runs when the player clicks.
     for (const button of buttons) {
-        // Set up what should happen when this particular button is clicked.
         button.addEventListener("click", () => {
-            // dataset.choice reads the data-choice value from the HTML.
+            // dataset.choice reads the button's data-choice value from the HTML.
             const humanChoice = button.dataset.choice;
             const computerChoice = getComputerChoice();
 
-            // Play exactly one round with these two moves.
             playRound(humanChoice, computerChoice);
         });
     }
 }
 
-// Set up the buttons when the page loads.
+// Set up the game when the page loads.
 playGame();
