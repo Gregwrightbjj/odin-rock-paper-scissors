@@ -3,23 +3,27 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Rock Paper Scissors</title>
 </head>
 
 <body>
-
-
     <h1>Rock Paper Scissors</h1>
     <p>Choose a move. First to five points wins.</p>
 
-    <!-- data-choice stores the exact move JavaScript should use. -->
+    <!-- Each data-choice value tells JavaScript which move the button represents. -->
     <div id="choices">
         <button type="button" data-choice="rock">Rock</button>
         <button type="button" data-choice="paper">Paper</button>
         <button type="button" data-choice="scissors">Scissors</button>
     </div>
 
-    <!-- Tell the browser to run the JavaScript in script.js. -->
+    <!-- JavaScript replaces the text inside this paragraph after each round. -->
+    <div id="results" aria-live="polite">
+        <p id="round-result">Choose a move to start.</p>
+    </div>
+
+    <!-- Run the script after the browser has created the buttons and results. -->
     <script src="script.js"></script>
 </body>
 
