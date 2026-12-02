@@ -1,5 +1,7 @@
 # Rock Paper Scissors
 
+**Live demo:** [Play Rock Paper Scissors](https://gregwrightbjj.github.io/odin-rock-paper-scissors/)
+
 A browser-based implementation of the classic Rock, Paper, Scissors game built as part of [The Odin Project](https://www.theodinproject.com/) JavaScript Foundations curriculum.
 
 The project begins with the core game logic in JavaScript and displays a simple HTML interface for choosing moves. The current version asks for the player's move through a browser prompt and runs five rounds before announcing the final winner.
