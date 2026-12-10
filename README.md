@@ -39,7 +39,8 @@ Click Rock → read the button’s choice → generate the computer’s move
 Open `index.html` in a browser. From the project folder in WSL, you can run the following command.
 
 ```bash
-# Convert this HTML file's WSL path to a Windows path and open it.
+# Open index.html in Windows. Expect three move buttons and both scores at 0.
+# wslpath translates the Ubuntu file path so Explorer can open it.
 explorer.exe "$(wslpath -w "$PWD/index.html")"
 ```
 
