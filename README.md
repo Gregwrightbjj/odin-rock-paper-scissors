@@ -4,6 +4,10 @@
 
 A first-to-five browser game built for The Odin Project’s Foundations course. The original version ran through prompts and the Console. I reused its round rules when I added buttons, scores, and on-page results. [Odin’s UI assignment](https://www.theodinproject.com/lessons/foundations-revisiting-rock-paper-scissors)
 
+## Visual walkthrough
+
+Pick a move, watch the score, and play until either side reaches five. [Open the project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-rock-paper-scissors.md)
+
 ## Quick navigation
 
 - [How to play](#how-to-play)
