@@ -6,6 +6,10 @@ A first-to-five browser game built for The Odin Project’s Foundations course. 
 
 ## Visual walkthrough
 
+![Rock Paper Scissors with the move buttons, round message, and score](docs/screenshots/rock-paper-scissors-browser.png)
+
+**How to read it.** The buttons choose your move. The message and score below them show what happened.
+
 Pick a move, watch the score, and play until either side reaches five. [Open the project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-rock-paper-scissors.md)
 
 ## Quick navigation
