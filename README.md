@@ -1,4 +1,4 @@
-# Rock Paper Scissors
+# Project 03 · Rock Paper Scissors
 
 **Live demo** [Play Rock Paper Scissors](https://gregwrightbjj.github.io/odin-rock-paper-scissors/)
 
