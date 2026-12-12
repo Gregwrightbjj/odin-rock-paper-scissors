@@ -42,6 +42,8 @@ Click Rock → read the button’s choice → generate the computer’s move
 
 `Math.random()` gives the computer a number from 0 up to 1, with 1 excluded. The code splits that range into thirds for rock, paper, and scissors. Each third gives its move the same chance.
 
+**What you just did.** You checked that one click plays one round. The computer picks its move, JavaScript compares it with yours, and the page shows the result. If the moves match, neither score increases.
+
 ## Run it locally
 
 Open `index.html` in a browser. From the project folder in WSL, you can run the following command.
@@ -53,6 +55,15 @@ explorer.exe "$(wslpath -w "$PWD/index.html")"
 ```
 
 Click any move and check that the message changes. When either score reaches five, try clicking another move. The buttons should stay disabled until you refresh.
+
+## If you get stuck
+
+| What you see | What it means | What to check first |
+| --- | --- | --- |
+| Clicking **Rock** doesn't show a round result. | The page may not be handing the button choice to JavaScript. | Check the first Console error and confirm the Rock button has `data-choice="rock"`. |
+| The score stops changing once someone reaches five. | The match has ended and the finished-game rule blocks another round. | Look for the winner message and disabled move buttons. Refresh the page to start again. |
+
+**How to read it.** Click one move and read the round message before checking the score. A tie leaves both scores where they were.
 
 ## Project files
 
