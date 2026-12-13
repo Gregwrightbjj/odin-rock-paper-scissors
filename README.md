@@ -1,8 +1,8 @@
 # Project 03 · Rock Paper Scissors
 
-**Live demo** [Play Rock Paper Scissors](https://gregwrightbjj.github.io/odin-rock-paper-scissors/)
-
 A first-to-five browser game built for The Odin Project’s Foundations course. The original version ran through prompts and the Console. I reused its round rules when I added buttons, scores, and on-page results. [Odin’s UI assignment](https://www.theodinproject.com/lessons/foundations-revisiting-rock-paper-scissors)
+
+**Live demo** [Play Rock Paper Scissors](https://gregwrightbjj.github.io/odin-rock-paper-scissors/)
 
 ## Visual walkthrough
 
@@ -54,7 +54,11 @@ Open `index.html` in a browser. From the project folder in WSL, you can run the 
 explorer.exe "$(wslpath -w "$PWD/index.html")"
 ```
 
+**What these commands do.** WSL translates the HTML file’s path. Windows opens the file in the associated browser.
+
 Click any move and check that the message changes. When either score reaches five, try clicking another move. The buttons should stay disabled until you refresh.
+
+**Follow one example.** Say you pick Rock and the computer picks Rock. JavaScript compares the two moves before it awards a point. Since they match, the round ends as a tie. One click happened and the round message changed, but each score stays where it was. The score is counting wins.
 
 ## If you get stuck
 
