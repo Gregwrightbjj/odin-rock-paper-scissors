@@ -81,3 +81,7 @@ A possible next step is a **Play again** button that resets both scores and enab
 ## Author
 
 Created by [Greg Wright](https://github.com/Gregwrightbjj) as part of The Odin Project learning journey.
+
+## What you just did
+
+You turned the round rules into a game someone can play with buttons. A click supplies the player’s move, JavaScript chooses the computer’s move, and the page updates the score. A tie leaves both scores alone, and reaching five points ends the match.
